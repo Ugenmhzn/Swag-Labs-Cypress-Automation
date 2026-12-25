@@ -21,6 +21,7 @@ describe("Inventory Page - cart badge count", () => {
               .then((text) => {
                 const afterCount = parseInt(text.trim());
                 expect(afterCount - beforeCount).to.equal(1);
+                wait(1000);
               });
           });
       });

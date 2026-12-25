@@ -1,26 +1,31 @@
-import loginPage from "../support/pages/loginPage";
+const LoginPage = require("../support/Pages/loginPage");
+const InventoryPage = require("../support/Pages/inventoryPage");
 
-describe("Login Page", () => {
-    const login = new loginPage();
+describe("Login and Inventory Page Objects", () => {
+  const loginPage = new LoginPage();
+  const inventoryPage = new InventoryPage();
 
+  beforeEach(() => {
+    loginPage.visit();
+  });
 
-    beforeEach(() => {
-        login.visit();
-    });
+  it("should login successfully with valid credentials", () => {
+    loginPage.login("standard_user", "secret_sauce");
+    inventoryPage.assertLoaded();
+  });
 
-    it("should login successfully with valid credentials", () => {
-        login.usernameInput().type("standard_user");
-        login.passwordInput().type("secret_sauce");
-        login.loginButton().click();
-        cy.url().should("include", "/inventory.html");
-    });
+  it("should add and remove a product from the inventory", () => {
+    loginPage.login("standard_user", "secret_sauce");
+    inventoryPage.assertLoaded();
+    inventoryPage.addToCart("Sauce Labs Backpack");
+    inventoryPage.verifyCartCount(1);
+    inventoryPage.removeFromCart("Sauce Labs Backpack");
+    inventoryPage.verifyCartCount(0);
+  });
 
-    it("should show an error message for invalid credentials", () => {
-        login.usernameInput().type("invalid_user");
-        login.passwordInput().type("wrong_pass");
-        login.loginButton().click(); 
-        login.errorMessage().should("be.visible");
-
-    });
+  it("should show an error message for invalid credentials", () => {
+    loginPage.login("invalid_user", "wrong_pass");
+    loginPage.errorMessage().should("be.visible");
+  });
 });
     

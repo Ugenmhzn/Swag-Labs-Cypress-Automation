@@ -26,7 +26,7 @@ describe('Login Scenarios', () => {
     cy.get('[data-test="username"]').type("locked_out_user");
     cy.get('[data-test="password"]').type("secret_sauce");
     cy.get('[data-test="login-button"]').click();
-    cy.url().should("eq", "https://saucedemo.com");
+    cy.url().should("eq", "https://www.saucedemo.com/");
     cy.get('[data-test="error"]')
       .should("be.visible")
       .and("contain.text", "Epic sadface: Sorry, this user has been locked out.");
@@ -36,7 +36,8 @@ describe('Login Scenarios', () => {
     cy.get('[data-test="username"]').type("invalid_user");
     cy.get('[data-test="password"]').type("wrong_pass");
     cy.get('[data-test="login-button"]').click();
-    cy.url().should("eq", "https://saucedemo.com");
+    cy.url().should('eq', 'https://www.saucedemo.com/')
+
     cy.get('[data-test="error"]')
       .should("be.visible")
       .and(
@@ -48,7 +49,8 @@ describe('Login Scenarios', () => {
   it("shows a validation error when username is left blank", () => {
     cy.get('[data-test="password"]').type("secret_sauce");
     cy.get('[data-test="login-button"]').click();
-    cy.url().should("eq", "https://saucedemo.com");
+   cy.url().should('eq', 'https://www.saucedemo.com/')
+
     cy.get('[data-test="error"]')
       .should("be.visible")
       .and("contain.text", "Epic sadface: Username is required");

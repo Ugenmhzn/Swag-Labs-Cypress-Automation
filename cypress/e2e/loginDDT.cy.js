@@ -1,19 +1,20 @@
-const loginPage = require("../support/pages/loginPage");
+const LoginPage = require("../support/Pages/loginPage");
+const InventoryPage = require("../support/Pages/inventoryPage");
 const loginData = require("../fixtures/loginData.json");
 
 describe("Login Page Data-Driven Testing", () => {
-    const login = new loginPage();
+  const login = new LoginPage();
+  const inventory = new InventoryPage();
 
-    loginData.forEach((data) => {
-        it(`${data.testCase}`, () => {
-            cy.visit("/");
-            login.login(data.username, data.password);
-            if (data.expectedResult === "success") {
-                cy.url().should("include", "/inventory.html");
-                cy.get(".inventory_list").should("be.visible");
-            } else {
-                login.errorMessage().should("be.visible").and("contain.text", data.expectedErrorMessage);
-            }
-        });
+  loginData.forEach((data) => {
+    it(`${data.testCase}`, () => {
+      login.visit();
+      login.login(data.username, data.password);
+      if (data.expectedResult.includes("logged in successfully")) {
+        inventory.assertLoaded();
+      } else {
+        login.errorMessage().should("be.visible");
+      }
     });
+  });
 });

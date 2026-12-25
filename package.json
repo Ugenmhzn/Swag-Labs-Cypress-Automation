@@ -13,6 +13,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@cypress/xpath": "^2.0.3",
-    "cypress": "^16.6.0"
+    "cypress": "^16.6.0",
+    "xlsx": "^0.18.5"
   }
 }

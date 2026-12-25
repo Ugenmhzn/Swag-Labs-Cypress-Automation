@@ -1,9 +1,9 @@
 class LoginPage {
-    visit() {
-        cy.visit('/');
-    }   
+  visit() {
+    cy.visit("/");
+  }
 
-    usernameInput() {
+  usernameInput() {
     return cy.get('[data-test="username"]');
   }
 
@@ -21,18 +21,23 @@ class LoginPage {
 
   // Action methods
   enterUsername(username) {
-    this.usernameInput().clear().type(username);
+    this.usernameInput().clear();
+    if (username !== "") {
+      this.usernameInput().type(username);
+    }
   }
 
   enterPassword(password) {
-    this.passwordInput().type(password);
+    this.passwordInput().clear();
+    if (password !== "") {
+      this.passwordInput().type(password);
+    }
   }
 
   submit() {
     this.loginButton().click();
   }
 
-  // Combined reusable login method
   login(username, password) {
     this.enterUsername(username);
     this.enterPassword(password);
@@ -40,4 +45,4 @@ class LoginPage {
   }
 }
 
-module.exports = new LoginPage();
+module.exports = LoginPage;
