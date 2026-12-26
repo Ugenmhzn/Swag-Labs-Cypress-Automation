@@ -8,13 +8,17 @@ class cartPage {
   }
 
   addItemByName(itemName) {
-    const slug = itemName.toLowerCase().replace(/\s+/g, "-");
-    cy.get(`[data-test="add-to-cart"]`).click();
+    cy.contains('[data-test="inventory-item"]', itemName)
+      .find("button")
+      .should("have.text", "Add to cart")
+      .click();
   }
 
   removeItemByName(itemName) {
-    const slug = itemName.toLowerCase().replace(/\s+/g, "-");
-    cy.get(`[data-test="remove"]`).click();
+    cy.contains('[data-test="inventory-item"]', itemName)
+      .find("button")
+      .should("have.text", "Remove")
+      .click();
   }
 
   openCart() {
