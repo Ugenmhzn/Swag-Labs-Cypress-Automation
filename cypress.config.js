@@ -6,7 +6,7 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'https://www.saucedemo.com/',
     setupNodeEvents(on, config) {
-      const filepath = path.resolve('C:\\Users\\user\\Documents\\automation\\cypress\\Book1.xlsx');
+      const filepath = path.resolve('cypress/fixtures/Book1.xlsx');
       const workbook = xlsx.readFile(filepath);
       const sheetName = workbook.SheetNames[0];
       const sheet = workbook.Sheets[sheetName];
