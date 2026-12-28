@@ -27,6 +27,21 @@ describe("Login and Inventory Page Objects", () => {
     loginPage.login("invalid_user", "wrong_pass");
     loginPage.errorMessage().should("be.visible");
   });
+
+  it("rejects direct access to inventory while logged out", () => {
+    cy.visit("/inventory.html", { failOnStatusCode: false });
+    cy.get(".inventory_list").should("not.exist");
+    cy.get('[data-test="login-button"]').should("not.exist");
+  });
+
+  it("keeps the user logged out after browser Back following logout", () => {
+    loginPage.login("standard_user", "secret_sauce");
+    cy.get("#react-burger-menu-btn").click();
+    cy.get('[data-test="logout-sidebar-link"]').click();
+    cy.go("back");
+
+    cy.get('[data-test="login-button"]').should("be.visible");
+  });
 });
 
     

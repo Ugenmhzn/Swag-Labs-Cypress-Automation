@@ -22,5 +22,17 @@
         "username": "locked_out_user",
         "password": "secret_sauce",
         "expectedResult": "User should see an error message indicating the account is locked."
+    },
+    {
+        "testCase": "Login with an empty password",
+        "username": "standard_user",
+        "password": "",
+        "expectedResult": "User should see an error message for a missing password."
+    },
+    {
+        "testCase": "Login credentials are case-sensitive",
+        "username": "STANDARD_USER",
+        "password": "SECRET_SAUCE",
+        "expectedResult": "User should see an error message for case-mismatched credentials."
     }
 ]

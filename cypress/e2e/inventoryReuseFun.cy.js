@@ -7,8 +7,9 @@ import {
 
   describe("Cart scenarios ", () => {
 
-    beforeeach(() => {
+    beforeEach(() => {
       cy.visit("/");
+      cy.login("standard_user", "secret_sauce");
     });
 
     it("should add a product to the cart", () => {

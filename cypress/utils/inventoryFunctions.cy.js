@@ -1,15 +1,22 @@
 export function addproductsToCart(productName) {
-    cy.contains("inventory_item_name", productName)
-    .contains("Add to cart")
+  cy.contains('[data-test="inventory-item"]', productName)
+    .find("button")
+    .should("have.text", "Add to cart")
     .click();
-  }
+}
 
-  export function removeproductsFromCart(productName) {
-    cy.contains("inventory_item_name", productName)
-    .contains("Remove")
+export function removeproductsFromCart(productName) {
+  cy.contains('[data-test="inventory-item"]', productName)
+    .find("button")
+    .should("have.text", "Remove")
     .click();
-  }
+}
 
 export function verifyCart(count) {
-cy.get(".shopping_cart_badge").should("have.text", count);
+  if (count === 0) {
+    cy.get('[data-test="shopping-cart-badge"]').should("not.exist");
+    return;
+  }
+
+  cy.get('[data-test="shopping-cart-badge"]').should("have.text", String(count));
 }

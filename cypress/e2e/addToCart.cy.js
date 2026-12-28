@@ -1,29 +1,33 @@
-describe("Inventory Page - cart badge count", () => {
-  before(() => {});
-  beforeEach(() => {});
-  afterEach(() => {});
-  after(() => {});
+describe("Inventory cart badge", () => {
+  beforeEach(() => {
+    cy.visit("/");
+    cy.login("standard_user", "secret_sauce");
+  });
 
-  it("should increase cart count by 1 after adding an item", () => {
-    let beforeCount;
+  it("increments the badge when products are added and decrements when removed", () => {
+    cy.contains('[data-test="inventory-item"]', "Sauce Labs Backpack")
+      .find("button")
+      .click();
+    cy.get('[data-test="shopping-cart-badge"]').should("have.text", "1");
 
-    cy.xpath("(//button[text()='Add to cart'])[1]")
-      .click()
-      .then(() => {
-        cy.get('[data-test="shopping-cart-badge"]')
-          .invoke("text")
-          .then((text) => {
-            beforeCount = parseInt(text.trim());
+    cy.contains('[data-test="inventory-item"]', "Sauce Labs Bike Light")
+      .find("button")
+      .click();
+    cy.get('[data-test="shopping-cart-badge"]').should("have.text", "2");
 
-            cy.xpath("(//button[text()='Add to cart'])[2]").click();
-            cy.get('[data-test="shopping-cart-badge"]')
-              .invoke("text")
-              .then((text) => {
-                const afterCount = parseInt(text.trim());
-                expect(afterCount - beforeCount).to.equal(1);
-                wait(1000);
-              });
-          });
-      });
+    cy.contains('[data-test="inventory-item"]', "Sauce Labs Backpack")
+      .find("button")
+      .click();
+    cy.get('[data-test="shopping-cart-badge"]').should("have.text", "1");
+  });
+
+  it("preserves the signed-in session and cart badge after a refresh", () => {
+    cy.contains('[data-test="inventory-item"]', "Sauce Labs Backpack")
+      .find("button")
+      .click();
+    cy.reload();
+
+    cy.url().should("include", "/inventory.html");
+    cy.get('[data-test="shopping-cart-badge"]').should("have.text", "1");
   });
 });
