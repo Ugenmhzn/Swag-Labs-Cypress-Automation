@@ -9,13 +9,15 @@ module.exports = defineConfig({
       const filepath = path.resolve('cypress/fixtures/Book1.xlsx');
       const workbook = xlsx.readFile(filepath);
       const sheetName = workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-      const data = xlsx.utils.sheet_to_json(sheet);
+      const worksheet = workbook.Sheets[sheetName];
 
-      config.env.loginData = data;
+      if (!worksheet) {
+        throw new Error(`Sheet "${sheetName}" not found in ${filepath}`);
+      }
+
+      const data = xlsx.utils.sheet_to_json(worksheet);
+      config.expose.loginData = data;
       return config;
-
-      // implement node event listeners here
     },
   },
 });
